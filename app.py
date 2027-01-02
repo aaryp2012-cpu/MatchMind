@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.express as px
 import joblib
 import os
+MODEL_DIR = "models"
 @st.cache_resource
 def load_models():
 
