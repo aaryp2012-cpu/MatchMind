@@ -3,7 +3,31 @@ import pandas as pd
 import plotly.express as px
 import joblib
 import os
+@st.cache_resource
+def load_models():
 
+    lr = joblib.load(
+        os.path.join(MODEL_DIR, "logistic_regression.pkl")
+    )
+
+    home_poisson = joblib.load(
+        os.path.join(MODEL_DIR, "home_poisson.pkl")
+    )
+
+    away_poisson = joblib.load(
+        os.path.join(MODEL_DIR, "away_poisson.pkl")
+    )
+
+    config = joblib.load(
+        os.path.join(MODEL_DIR, "ensemble_config.pkl")
+    )
+
+    return lr, home_poisson, away_poisson, config
+
+
+lr_model, home_model, away_model, ensemble_config = load_models()
+
+st.success("MatchMind AI models loaded successfully.")
 # -----------------------------
 # PAGE SETTINGS
 # -----------------------------
